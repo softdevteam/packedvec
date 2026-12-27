@@ -406,7 +406,7 @@ fn i_log2<T: PrimInt + Unsigned>(n: T) -> usize {
 #[cfg(test)]
 mod tests {
     extern crate rand;
-    use self::rand::Rand;
+    use self::rand::distr::{Distribution, StandardUniform};
     use super::*;
 
     #[test]
@@ -542,10 +542,10 @@ mod tests {
             + FromPrimitive
             + Ord
             + PrimInt
-            + Rand
             + ToPrimitive
             + Unsigned,
         StorageT: AsPrimitive<T> + PrimInt + Unsigned,
+        StandardUniform: Distribution<T>,
     {
         const LENGTH: usize = 100000;
         let mut v: Vec<T> = Vec::with_capacity(LENGTH);
